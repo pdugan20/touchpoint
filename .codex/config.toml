@@ -1,8 +1,15 @@
-# MobileBuildMCP is registered globally by agent-tooling but disabled; this switches it on here.
-# Codex merges this key over the global entry, which keeps its machine-specific command and env.
-# Codex applies this file only when this repository's folder is trusted in ~/.codex/config.toml.
+# Switches MobileBuildMCP on here. The block is complete on purpose. With only "enabled = true", Codex
+# loads no settings on a machine without the shared setup. Version and env come from agent-tooling.
 [mcp_servers.mobilebuildmcp]
+command = "/bin/zsh"
+args = ["-lc", "exec npx --yes mobilebuildmcp@2.7.1 mcp"]
 enabled = true
+startup_timeout_sec = 120
+tool_timeout_sec = 300
+
+[mcp_servers.mobilebuildmcp.env]
+MOBILEBUILDMCP_ENABLED_WORKFLOWS = "simulator,ui-automation,debugging,xcode-ide"
+MOBILEBUILDMCP_SENTRY_DISABLED = "true"
 
 # Load only the plugins this project uses. Connections such as Linear and GitHub stay available.
 [plugins._default]
